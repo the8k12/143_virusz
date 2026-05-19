@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>padayon ♡</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #2b1b4a, #0b0613);
+  color:white;
+}
+
+/* glow */
+.glow{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05), transparent);
+  animation: pulse 6s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:0.4;}
+  50%{opacity:0.8;}
+}
+
+/* stars */
+.stars, .stars2, .stars3{
+  position:fixed;
+  width:200%;
+  height:200%;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+.stars::before,
+.stars2::before,
+.stars3::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, white, transparent),
+    radial-gradient(1px 1px at 100px 80px, white, transparent),
+    radial-gradient(1px 1px at 200px 150px, white, transparent),
+    radial-gradient(1px 1px at 300px 200px, white, transparent);
+  opacity:0.4;
+}
+
+.stars{animation: move1 60s linear infinite;}
+.stars2{animation: move2 90s linear infinite; opacity:0.3;}
+.stars3{animation: move3 120s linear infinite; opacity:0.2;}
+
+@keyframes move1{from{transform:translateY(0);}to{transform:translateY(-1000px);}}
+@keyframes move2{from{transform:translateY(0);}to{transform:translateY(-1200px);}}
+@keyframes move3{from{transform:translateY(0);}to{transform:translateY(-1400px);}}
+
+/* container */
+.container{
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:2;
+}
+
+/* envelope */
+.envelope{
+  width:130px;
+  height:90px;
+  background:#ff7ad9;
+  border-radius:10px;
+  box-shadow:0 0 25px #ff7ad9;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:0.5s;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:50%;
+  background:#ff5fc8;
+  transform-origin: top;
+  transition:0.6s ease;
+}
+
+.envelope.open .flap{
+  transform: rotateX(180deg);
+}
+
+.envelope.hide{
+  transform:scale(0);
+  opacity:0;
+}
+
+.heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:22px;
+}
+
+/* card */
+.card{
+  margin-top:25px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  display:none;
+  width:85%;
+  max-width:320px;
+}
+
+/* button */
+.btn{
+  margin-top:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:#ff7ad9;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 10px #ff7ad9;
+}
+
+/* photos */
+.photos{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px;
+  margin-top:15px;
+}
+
+.photo{
+  width:100%;
+  height:110px;
+  border-radius:10px;
+  border:2px solid white;
+  object-fit:cover;
+}
+
+/* floating words */
+.float{
+  position:fixed;
+  font-size:14px;
+  opacity:0.8;
+  animation: rise 6s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes rise{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-120vh); opacity:0;}
+}
+
+/* doodles */
+.doodle{
+  position:fixed;
+  font-size:20px;
+  opacity:0.6;
+  animation: float 6s infinite ease-in-out;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* heart burst */
+.heart-burst{
+  position:fixed;
+  font-size:18px;
+  color:#ff7ad9;
+  animation: burst 1s ease-out forwards;
+  pointer-events:none;
+}
+
+@keyframes burst{
+  from{transform:scale(1); opacity:1;}
+  to{transform:translateY(-80px) scale(0); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="container">
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="heart">♡</div>
+  </div>
+
+  <h3 id="openText">open me ♡</h3>
+
+  <div class="card" id="card">
+
+    <h2>padayon, future archi ! ♡</h2>
+
+    <button class="btn" onclick="playMusic()">♪ play music</button>
+
+    <p>
+     i'm proud of you always! i'll pray for you all the time. i hope life treats you well, and if it doesn't. 
+i hope you treat yourself well. ♡
+    </p>
+
+    <div class="photos">
+      <img class="photo" src="https://i.pinimg.com/736x/4e/53/fe/4e53fe07773cfd1c81fe1d83dafac977.jpg">
+      <img class="photo" src="https://i.pinimg.com/736x/8a/7f/a0/8a7fa01806844f6e02388f9cedfb912f.jpg">
+      <img class="photo" src="https://i.pinimg.com/736x/7a/f7/65/7af7653e06a3623fa1f2121aa6f9d7ec.jpg">
+      <img class="photo" src="https://i.pinimg.com/736x/2c/b6/c0/2cb6c0d1cfcd43292cc376891a956889.jpg">
+    </div>
+
+  </div>
+</div>
+
+<audio id="music" src="basta.mp3"></audio>
+
+<script>
+
+let opened = false;
+
+let wordInterval;
+let doodleInterval;
+
+/* OPEN ENVELOPE */
+function openLetter(){
+  const envelope = document.getElementById("envelope");
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    envelope.classList.add("hide");
+
+    document.getElementById("openText").style.display = "none";
+    document.getElementById("card").style.display = "block";
+
+    opened = true;
+
+    startEffects(); // START ONLY AFTER CLICK
+  }, 600);
+}
+
+/* MUSIC */
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+/* START EFFECTS ONLY AFTER CLICK */
+function startEffects(){
+
+  const words = [
+    "you can do it ♡",
+    "padayon lang ♡",
+    "goodluck future archi ♡",
+    "keep going ♡",
+    "pahuway pero padayon ♡"
+  ];
+
+  const doodles = ["✦","♡","✧","☾","☁"];
+
+  wordInterval = setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerText = words[Math.floor(Math.random()*words.length)];
+    el.style.left = Math.random()*100 + "vw";
+
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  }, 900);
+
+  doodleInterval = setInterval(() => {
+    const d = document.createElement("div");
+    d.className = "doodle";
+    d.innerText = doodles[Math.floor(Math.random()*doodles.length)];
+    d.style.left = Math.random()*100 + "vw";
+    d.style.top = Math.random()*100 + "vh";
+
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),8000);
+  }, 1200);
+}
+
+/* HEART BURST */
+document.addEventListener("click", (e)=>{
+  const h = document.createElement("div");
+  h.className = "heart-burst";
+  h.innerText = "♡";
+  h.style.left = e.clientX + "px";
+  h.style.top = e.clientY + "px";
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1000);
+});
+
+</script>
+
+</body>
+</html>
